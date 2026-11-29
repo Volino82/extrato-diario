@@ -1,12 +1,14 @@
 import { montar as montarInicio } from './views/inicio.js';
-import {montar as montarRua } from './views/rua.js';
+import { montar as montarRua } from './views/rua.js';
+import { montar as montarVisita } from './views/visita.js';
 import { limparDados } from './core/armazenamento.js';
 
 const main = document.getElementById('main');
 
 const rotas = {
     inicio: { arquivo: 'html/inicio.html', montar: montarInicio },
-    rua: {arquivo: 'html/rua.html', montar: montarRua }
+    rua: { arquivo: 'html/rua.html', montar: montarRua },
+    visita: { arquivo: 'html/visita.html', montar: montarVisita }
 };
 
 function lerRota() {
