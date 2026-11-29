@@ -33,9 +33,7 @@ export function iniciarPesquisaDoDia({ agenteLista, distrito, nucleo }) {
     const [aaaa, mm, dd] = data.split('-');
     const id = `${dd}${mm}${aaaa}-${criarSlug(agenteChave)}`;
 
-    let dia = dados.dias.find(
-        (d) => d.agenteChave === agenteChave && d.data === data
-    );
+    let dia = dados.dias.find( (d) => d.id === id );
 
     if (!dia) {
         dia = {
@@ -60,4 +58,35 @@ export function iniciarPesquisaDoDia({ agenteLista, distrito, nucleo }) {
 export function buscarDia(id) {
     const dados = lerDados();
     return dados.dias.find((d) => d.id === id) || null;
+}
+
+export function iniciarRua({ diaId, agenteRua, logradouro, cep, coordInicio, coordFim}) {
+    const dados = lerDados();
+
+    if (!dados.dias.some((d) => d.id === diaId)) return null;
+
+    const rua = {
+        id: gerarId(),
+        diaId,
+        agenteRua,
+        logradouro,
+        cep,
+        coordInicio,
+        coordFim,
+        status: 'aberta',
+        dataCriacao: new Date().toISOString()
+    };
+
+    dados.ruas.push(rua);
+
+    if (!salvarDados(dados)) return null;
+    return rua;
+}
+
+export function ruasDoDia(diaId) {
+    return lerDados().ruas.filter((r) => r.diaId === diaId);
+}
+
+export function buscarRua(id) {
+    return lerDados().ruas.find((r) => r.id === id) || null;
 }
