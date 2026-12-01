@@ -90,3 +90,31 @@ export function ruasDoDia(diaId) {
 export function buscarRua(id) {
     return lerDados().ruas.find((r) => r.id === id) || null;
 }
+
+export function registrarVisita({ruaId, lado, lote, quadra, numero, obs, status, tentativa}) {
+    const dados = lerDados();
+
+    if (!dados.ruas.some((r) => r.id === ruaId)) return null;
+
+    const visita = {
+        id: gerarId(),
+        ruaId,
+        lado,
+        lote,
+        quadra,
+        numero,
+        obs,
+        status,
+        tentativa,
+        dataCriacao: new Date().toISOString()
+    };
+
+    dados.visitas.push(visita);
+
+    if (!salvarDados(dados)) return null;
+    return visita;
+}
+
+export function visitasDaRua(ruaId) {
+    return lerDados().visitas.filter((v) => v.ruaId === ruaId);
+}
